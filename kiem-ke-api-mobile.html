@@ -176,7 +176,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <p>Theo đúng 3 menu trong <a href="#so-do">sơ đồ</a>; mỗi màn tự gọi API của mình. Bấm vào từng API để mở chi tiết. Đường dẫn tính tiếp từ base path.</p>
 
 <h3 id="menu-kiem-ke" class="menu-h">Menu Kiểm kê</h3>
-<p class="meta">Chỉ hiện với người có quyền đi kiểm (<code>asset-stocktake-check/read</code>).</p>
+<p class="meta">Chỉ hiện với người có quyền đi kiểm (<code>asset-stocktake-check/view</code>).</p>
 
 <h4 id="man-ds-dot" class="screen-h">Danh sách đợt</h4>
 <p class="from"><b>Từ đâu tới:</b> Bấm menu Kiểm kê → gọi <code>rounds/search?status=OPEN</code>.</p>
@@ -184,7 +184,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <summary><span class="m get">GET</span><span class="path">/rounds/search?status=&amp;companyCode=</span><span class="what"><b>API này làm gì:</b> Danh sách đợt kiểm kê, lọc theo trạng thái / công ty.</span></summary>
 <div class="body">
 <p>Màn <b>Danh sách đợt</b> của menu Kiểm kê gọi <code>rounds/search?status=OPEN</code>.</p>
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>.</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Giá trị</th></tr></thead><tbody>
 <tr><td><code>status</code></td><td>không</td><td><code>WAITING</code> (chờ bắt đầu) · <code>OPEN</code> (đang kiểm) · <code>CLOSED</code> · <code>CANCELLED</code>. <b>Bỏ trống thì trả mọi trạng thái</b>; app chỉ cần đợt đang kiểm thì truyền <code>OPEN</code></td></tr>
 <tr><td><code>companyCode</code></td><td>không</td><td>Mã công ty</td></tr>
@@ -205,7 +205,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-round">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}</span><span class="what"><b>API này làm gì:</b> Chi tiết một đợt kèm tiến độ.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>. <b>Tham số:</b> <code>roundCode</code> trên path.</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>. <b>Tham số:</b> <code>roundCode</code> trên path.</p>
 <p><b>Trả về:</b> <code>round</code> (như một dòng của <code>rounds/search</code>) và các con số: vùng (<code>zonesTotal</code>, <code>zonesPending</code>, <code>zonesInProgress</code>, <code>zonesClosed</code>), NV (<code>staffTotal</code>, <code>staffPending</code>, <code>staffInProgress</code>, <code>staffAwaitingConfirm</code>, <code>staffConfirmed</code>), phiếu (<code>ticketsTotal</code>, <code>ticketsConfirmed</code>, <code>pendingTicketCount</code>, <code>systemConfirmedTicketCount</code>), đã kiểm (<code>itemsAdded</code> ở vùng + <code>staffItemsRecorded</code> ở NV).</p>
 <pre><code>GET /rounds/DKK0000999
 
@@ -227,7 +227,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-zones">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}/zones</span><span class="what"><b>API này làm gì:</b> Danh sách vùng của đợt và người đang kiểm.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>. <b>Tham số:</b> <code>roundCode</code>. App tự lọc theo <code>status</code> (<a href="#trang-thai">giá trị</a>).</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>. <b>Tham số:</b> <code>roundCode</code>. App tự lọc theo <code>status</code> (<a href="#trang-thai">giá trị</a>).</p>
 <p><b>Trả về:</b> mảng vùng: <code>zoneCode</code>, <code>zoneName</code>, <code>zoneType</code> (0 vùng thường · 10 kho), <code>status</code>, người kiểm (<code>checkerStaffCode</code>, <code>checkerStaffName</code>), <code>startedAt</code>, <code>closedAt</code>, <code>itemCount</code>.</p>
 <pre><code>GET /rounds/DKK0000999/zones
 
@@ -240,7 +240,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-zone-claim">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/claim</span><span class="what"><b>API này làm gì:</b> Nhận vùng về mình để kiểm (hoặc làm tiếp); <code>takeOver = true</code> để hành chính giành vùng người khác đang giữ.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code> (<code>takeOver</code> cần thêm quyền hành chính).</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code> (<code>takeOver</code> cần thêm quyền hành chính).</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>takeOver</code></td><td>không</td><td>bool</td><td>Mặc định <code>false</code>. Người không phải hành chính gửi <code>true</code> thì bị bỏ qua</td></tr>
 </tbody></table></div>
@@ -257,7 +257,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-zone-items">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/items</span><span class="what"><b>API này làm gì:</b> Danh sách tài sản đã ghi trong vùng.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>. <b>Tham số:</b> <code>roundCode</code>, <code>zoneCode</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>. <b>Tham số:</b> <code>roundCode</code>, <code>zoneCode</code>.</p>
 <p><b>Trả về:</b> mảng tài sản: <code>itemCode</code>, <code>description</code>, <code>condition</code> (<a href="#gia-tri-condition">tình trạng</a>), <code>needsRelabel</code>, <code>note</code>, <code>itemUsageScope</code> (0 Riêng · 1 Chung · 10 Kho), <code>itemStaffCode</code> (người giữ trên sổ), <code>addedByStaffCode</code>, <code>addedAt</code>, <code>warnings[]</code> (<code>{type, detail}</code>), <code>photos[]</code> (<code>{id, fileId, fileName, fileExt}</code>).</p>
 <p class="note"><b>Trường mới</b> <span class="m post">MỚI</span>: mỗi tài sản có thêm <code>isNoCode</code> (true = tài sản không mã, mã <code>TSHN_TSKM…</code>, không có trong sổ — hiện nhãn "Không mã") và <code>oldItemCode</code> (mã cũ, có thể null). App cũ bỏ qua hai trường này vẫn chạy.</p>
 <pre><code>GET /rounds/DKK0000999/zones/VUNG01/items
@@ -272,7 +272,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-search">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}/items/search?q=&amp;zone=</span><span class="what"><b>API này làm gì:</b> Tìm tài sản để thêm vào vùng, kèm vùng đang chứa nó.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>; đợt phải đang mở.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>; đợt phải đang mở.</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>q</code></td><td>không</td><td>Mã hoặc mô tả <b>chứa</b> <code>q</code>. Rỗng thì trả <code>[]</code>. Tối đa 20 dòng</td></tr>
 <tr><td><code>zone</code></td><td>không</td><td>Vùng đang kiểm, để tính <code>inThisZone</code></td></tr>
@@ -288,7 +288,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted)}
 <details class="ep" id="ep-zone-create">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/items/create</span><span class="what"><b>API này làm gì:</b> Thêm một tài sản vào vùng (ghi tình trạng, cảnh báo nếu có).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>Không rỗng, ≤ 64 ký tự. BE cắt khoảng trắng, không phân biệt hoa thường</td><td>HTTP 400; <a href="#e-KHONG_TIM_THAY_MA"><code>KHONG_TIM_THAY_MA</code></a></td></tr>
 <tr><td><code>confirmWarnings</code></td><td>không</td><td>bool</td><td>Mặc định <code>false</code>. Gửi <code>true</code> ở lần gọi lại sau khi người dùng đồng ý cảnh báo</td><td>—</td></tr>
@@ -327,7 +327,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-zone-create-no-code">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/items/create-no-code</span><span class="m post">MỚI</span><span class="what"><b>API này làm gì:</b> Thêm vào vùng một tài sản <b>không có mã</b> (mất tem, không có mã). BE tự cấp mã.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng. Đợt đang mở, vùng chưa chốt.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng. Đợt đang mở, vùng chưa chốt.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>description</code></td><td>có</td><td>chuỗi</td><td>Mô tả tài sản. BE cắt khoảng trắng; không rỗng, ≤ 512 ký tự</td><td><a href="#e-THIEU_MO_TA"><code>THIEU_MO_TA</code></a></td></tr>
 <tr><td><code>groupCode</code></td><td>có</td><td>chuỗi</td><td>Mã <b>nhóm con</b> (nhóm không có nhóm con nào bên dưới) trong danh mục nhóm, chưa xoá. Không phân biệt hoa thường</td><td><a href="#e-NHOM_KHONG_HOP_LE"><code>NHOM_KHONG_HOP_LE</code></a></td></tr>
@@ -363,7 +363,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-photos">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/photos/upload</span><span class="what"><b>API này làm gì:</b> Tải ảnh tài sản lúc kiểm (dùng cho món Hỏng / ghi chú).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>; đợt phải đang mở.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>; đợt phải đang mở.</p>
 <div class="danger"><b>Body là JSON base64, không phải multipart.</b></div>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>files[]</code></td><td>có</td><td>≥ 1 tệp. Một tệp sai thì cả lô không tải</td></tr>
@@ -387,7 +387,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-zone-update">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/items/update</span><span class="what"><b>API này làm gì:</b> Sửa tình trạng / ghi chú / ảnh của tài sản trong vùng.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>≤ 64; tài sản phải đang có trong vùng</td><td>HTTP 400; <a href="#e-MON_KHONG_CO_TRONG_VUNG"><code>MON_KHONG_CO_TRONG_VUNG</code></a></td></tr>
 <tr id="gia-tri-condition"><td><code>condition</code></td><td>có</td><td>số</td><td><code>0</code> Hỏng · <code>1</code> Tốt, đang dùng · <code>2</code> Tốt, không dùng · <code>4</code> Chờ thanh lý</td><td>Thiếu: HTTP 400; giá trị khác: <a href="#e-TINH_TRANG_KHONG_HOP_LE"><code>TINH_TRANG_KHONG_HOP_LE</code></a></td></tr>
@@ -413,7 +413,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-zone-delete">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/items/delete</span><span class="what"><b>API này làm gì:</b> Bỏ một tài sản khỏi vùng.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>≤ 64; tài sản phải đang có trong vùng</td></tr>
 </tbody></table></div>
@@ -426,7 +426,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-zone-preview">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/close-preview</span><span class="what"><b>API này làm gì:</b> Xem trước các phiếu xác nhận sẽ sinh khi chốt vùng.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng. <b>Body:</b> <code>{}</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng. <b>Body:</b> <code>{}</code>.</p>
 <p><b>Trả về:</b> <code>tickets[]</code>: mỗi người xác nhận một phiếu (<code>confirmerStaffCode</code>, <code>confirmerStaffName</code>, <code>itemCount</code>). Chưa ghi gì.</p>
 <pre><code>POST /rounds/DKK0000999/zones/VUNG01/close-preview
 {}
@@ -439,7 +439,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-zone-close">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/zones/{zoneCode}/close</span><span class="what"><b>API này làm gì:</b> Chốt vùng: kết thúc kiểm vùng, sinh phiếu xác nhận cho từng người xác nhận.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm vùng. <b>Body:</b> <code>{}</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm vùng. <b>Body:</b> <code>{}</code>.</p>
 <p>Sau khi chốt, vùng không sửa được nữa.</p>
 <pre><code>POST /rounds/DKK0000999/zones/VUNG01/close
 {}
@@ -457,7 +457,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staffs">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}/staffs?status=</span><span class="what"><b>API này làm gì:</b> Danh sách NV có đồ Riêng trong đợt và tiến độ kiểm từng NV.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>.</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Giá trị</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>status</code></td><td>không</td><td><code>PENDING</code> · <code>IN_PROGRESS</code> · <code>AWAITING_CONFIRM</code> · <code>CONFIRMED</code> (<a href="#trang-thai">ý nghĩa</a>); bỏ trống là tất cả</td><td><code>code 20</code></td></tr>
 </tbody></table></div>
@@ -472,7 +472,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staff-claim">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/claim</span><span class="what"><b>API này làm gì:</b> Nhận một NV về mình để kiểm đồ Riêng (lập danh sách tài sản của NV); <code>takeOver</code> để giành.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code> (<code>takeOver</code> cần thêm quyền hành chính).</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code> (<code>takeOver</code> cần thêm quyền hành chính).</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>takeOver</code></td><td>không</td><td>bool</td><td>Mặc định <code>false</code>. Người không phải hành chính gửi <code>true</code> thì bị bỏ qua</td></tr>
 </tbody></table></div>
@@ -489,7 +489,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staff-items">
 <summary><span class="m get">GET</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items</span><span class="what"><b>API này làm gì:</b> Danh sách đồ Riêng của NV trong đợt và kết quả từng món.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake/read</code> hoặc <code>asset-stocktake-check/read</code>. <b>Tham số:</b> <code>roundCode</code>, <code>staffCode</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake/view</code> hoặc <code>asset-stocktake-check/view</code>. <b>Tham số:</b> <code>roundCode</code>, <code>staffCode</code>.</p>
 <p><b>Trả về:</b> mảng tài sản: <code>itemCode</code>, <code>description</code>, <code>groupCode</code>, <code>result</code> (<a href="#gia-tri-result">kết quả</a>; null là chưa kiểm), <code>condition</code>, <code>needsRelabel</code>, <code>note</code>, <code>photos[]</code> (<code>{id, fileId, fileName, fileExt}</code>). NV chưa nhận thì trả bản xem trước (chưa lưu).</p>
 <p class="note"><b>Trường mới</b> <span class="m post">MỚI</span>: mỗi tài sản có thêm <code>isNoCode</code> (true = tài sản không mã, mã <code>TSHN_TSKM…</code>, không có trong sổ — hiện nhãn "Không mã") và <code>oldItemCode</code> (mã cũ, có thể null). App cũ bỏ qua hai trường này vẫn chạy.</p>
 <pre><code>GET /rounds/DKK0000999/staffs/000998/items
@@ -505,7 +505,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staff-scan">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items/scan</span><span class="what"><b>API này làm gì:</b> Quét mã một tài sản của NV: đánh dấu Tìm thấy.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>code</code></td><td>có</td><td>chuỗi</td><td>Mã tài sản (tên trường là <code>code</code>, không phải <code>itemCode</code>). ≤ 64; phải là đồ Riêng của NV này</td><td>HTTP 400; <a href="#e-KHONG_TIM_THAY_MA"><code>KHONG_TIM_THAY_MA</code></a>; <a href="#e-KHONG_PHAI_DO_RIENG_CUA_NV"><code>KHONG_PHAI_DO_RIENG_CUA_NV</code></a></td></tr>
 </tbody></table></div>
@@ -521,7 +521,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staff-update">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items/update</span><span class="what"><b>API này làm gì:</b> Sửa kết quả / tình trạng / ghi chú / ảnh một tài sản của NV.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>≤ 64; phải thuộc danh sách tài sản của NV</td><td>HTTP 400; <a href="#e-MON_KHONG_THUOC_NHAN_VIEN"><code>MON_KHONG_THUOC_NHAN_VIEN</code></a></td></tr>
 <tr id="gia-tri-result"><td><code>result</code></td><td>có</td><td>chuỗi</td><td><code>FOUND</code> (Có) · <code>NOT_FOUND</code> (Không thấy)</td><td><a href="#e-KET_QUA_KHONG_HOP_LE"><code>KET_QUA_KHONG_HOP_LE</code></a></td></tr>
@@ -544,7 +544,7 @@ POST /rounds/DKK0000999/zones/VUNG01/items/create
 <details class="ep" id="ep-staff-create">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items/create</span><span class="what"><b>API này làm gì:</b> Thêm một tài sản ngoài danh sách vào phần kiểm của NV (cảnh báo nếu không phải đồ Riêng của NV).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>Không rỗng, ≤ 64. BE cắt khoảng trắng, không phân biệt hoa thường</td><td>HTTP 400; <a href="#e-KHONG_TIM_THAY_MA"><code>KHONG_TIM_THAY_MA</code></a></td></tr>
 <tr><td><code>condition</code></td><td>không</td><td>số</td><td>Như <a href="#gia-tri-condition">tình trạng</a>. Không gửi: tài sản Kho là <code>2</code>, còn lại <code>1</code></td><td><a href="#e-TINH_TRANG_KHONG_HOP_LE"><code>TINH_TRANG_KHONG_HOP_LE</code></a></td></tr>
@@ -592,7 +592,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-staff-create-no-code">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items/create-no-code</span><span class="m post">MỚI</span><span class="what"><b>API này làm gì:</b> Thêm vào phần kiểm của NV một tài sản <b>không có mã</b>. BE tự cấp mã.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>description</code></td><td>có</td><td>chuỗi</td><td>Mô tả tài sản. BE cắt khoảng trắng; không rỗng, ≤ 512 ký tự</td><td><a href="#e-THIEU_MO_TA"><code>THIEU_MO_TA</code></a></td></tr>
 <tr><td><code>groupCode</code></td><td>có</td><td>chuỗi</td><td>Mã <b>nhóm con</b> (nhóm không có nhóm con nào bên dưới) trong danh mục nhóm, chưa xoá. Không phân biệt hoa thường</td><td><a href="#e-NHOM_KHONG_HOP_LE"><code>NHOM_KHONG_HOP_LE</code></a></td></tr>
@@ -627,7 +627,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-staff-delete">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/items/delete</span><span class="what"><b>API này làm gì:</b> Bỏ một tài sản khỏi phần kiểm của NV (có lưu vết; tài sản theo danh sách phải có lý do).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV. Đợt đang mở, NV đã nhận, chưa gửi.</p>
 <div class="tbl"><table><thead><tr><th>Body</th><th>BB</th><th>Kiểu</th><th>Luật</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>itemCode</code></td><td>có</td><td>chuỗi</td><td>≤ 64; tài sản phải đang có trong phần kiểm của NV</td><td>HTTP 400; <a href="#e-MON_KHONG_THUOC_NHAN_VIEN"><code>MON_KHONG_THUOC_NHAN_VIEN</code></a></td></tr>
 <tr><td><code>reason</code></td><td>với tài sản theo danh sách</td><td>chuỗi</td><td>≤ 1024 ký tự. <b>Bắt buộc</b> với tài sản có sẵn trong danh sách lúc nhận NV (vd NV không còn giữ). Tài sản tự thêm: tuỳ chọn</td><td><a href="#e-LY_DO_XOA_BAT_BUOC"><code>LY_DO_XOA_BAT_BUOC</code></a>; quá dài: <code>code 20</code></td></tr>
@@ -648,7 +648,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-staff-submit">
 <summary><span class="m post">POST</span><span class="path">/rounds/{roundCode}/staffs/{staffCode}/submit</span><span class="what"><b>API này làm gì:</b> Gửi kết quả kiểm NV: sinh phiếu cá nhân cho chính NV xác nhận.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-check/read</code>, và là người đang kiểm NV. <b>Body:</b> <code>{}</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-check/view</code>, và là người đang kiểm NV. <b>Body:</b> <code>{}</code>.</p>
 <p>Mọi tài sản phải có kết quả. Gửi xong thì không sửa được nữa.</p>
 <pre><code>POST /rounds/DKK0000999/staffs/000998/submit
 {}
@@ -660,14 +660,14 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 </div></details>
 
 <h3 id="menu-phieu" class="menu-h">Menu Phiếu cần xác nhận</h3>
-<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/read</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>; app ẩn menu khi thiếu mã. Thiếu quyền thì cả ba API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
+<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/view</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>, dạng đầy đủ <code>asset-management-api-v5:/perm/asset-stocktake-my/view</code> (hậu tố <code>/view</code> từ 02/12, trước là <code>/read</code>); app ẩn menu khi thiếu mã. Thiếu quyền thì cả ba API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
 
 <h4 id="man-phieu" class="screen-h">Phiếu cần xác nhận</h4>
 <p class="from"><b>Từ đâu tới:</b> Bấm menu Phiếu cần xác nhận → gọi <code>me/assigned-tickets</code>; bấm một phiếu → <code>tickets/{ticketCode}</code>; bấm Xác nhận → <code>tickets/{ticketCode}/confirm</code>.</p>
 <details class="ep" id="ep-me-tickets">
 <summary><span class="m get">GET</span><span class="path">/me/assigned-tickets?status=&amp;type=</span><span class="what"><b>API này làm gì:</b> Phiếu giao cho tôi xác nhận (chờ / đã xác nhận).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403).</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/view</code> (thiếu thì HTTP 403).</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Giá trị</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>status</code></td><td>không</td><td><code>PENDING</code> (mặc định) · <code>CONFIRMED</code> · <code>ALL</code></td><td><code>code 20</code></td></tr>
 <tr><td><code>type</code></td><td>không</td><td><code>ZONE</code> (phiếu vùng) · <code>STAFF</code> (phiếu cá nhân)</td><td><code>code 20</code></td></tr>
@@ -685,7 +685,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-ticket">
 <summary><span class="m get">GET</span><span class="path">/tickets/{ticketCode}</span><span class="what"><b>API này làm gì:</b> Chi tiết một phiếu xác nhận và các tài sản trong phiếu.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-my/read</code>, hoặc một trong <code>asset-stocktake/read</code> / <code>asset-stocktake-report/read</code> / <code>asset-stocktake-asset-report/read</code>; thiếu cả bốn thì HTTP 403. Qua được rồi: là người xác nhận phiếu, hoặc có một trong ba quyền xem đợt / báo cáo.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/view</code>, hoặc một trong <code>asset-stocktake/view</code> / <code>asset-stocktake-report/view</code> / <code>asset-stocktake-asset-report/view</code>; thiếu cả bốn thì HTTP 403. Qua được rồi: là người xác nhận phiếu, hoặc có một trong ba quyền xem đợt / báo cáo.</p>
 <p><b>Trả về:</b> thông tin phiếu (như dòng ở trên, thêm <code>confirmerStaffCode</code>, <code>confirmerStaffName</code>) và <code>items[]</code>: <code>itemCode</code>, <code>description</code>, <code>result</code> (phiếu cá nhân), <code>condition</code>, <code>needsRelabel</code>, <code>note</code>, <code>warnings</code> (phiếu vùng), <code>photos</code>.</p>
 <p class="note"><b>Trường mới</b> <span class="m post">MỚI</span>: mỗi tài sản có thêm <code>isNoCode</code> (true = tài sản không mã, mã <code>TSHN_TSKM…</code>, không có trong sổ — hiện nhãn "Không mã") và <code>oldItemCode</code> (mã cũ, có thể null). App cũ bỏ qua hai trường này vẫn chạy.</p>
 <pre><code>GET /tickets/KKN0000999
@@ -703,7 +703,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-confirm">
 <summary><span class="m post">POST</span><span class="path">/tickets/{ticketCode}/confirm</span><span class="what"><b>API này làm gì:</b> Người được giao xác nhận phiếu.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403); chỉ người xác nhận của phiếu. <b>Body:</b> <code>{}</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/view</code> (thiếu thì HTTP 403); chỉ người xác nhận của phiếu. <b>Body:</b> <code>{}</code>.</p>
 <pre><code>POST /tickets/KKN0000999/confirm
 {}
 
@@ -714,14 +714,14 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 </div></details>
 
 <h3 id="menu-do-rieng" class="menu-h">Menu Đồ Riêng của tôi</h3>
-<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/read</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>; app ẩn menu khi thiếu mã. Thiếu quyền thì API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
+<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/view</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>, dạng đầy đủ <code>asset-management-api-v5:/perm/asset-stocktake-my/view</code> (hậu tố <code>/view</code> từ 02/12, trước là <code>/read</code>); app ẩn menu khi thiếu mã. Thiếu quyền thì API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
 
 <h4 id="man-do-rieng" class="screen-h">Đồ Riêng của tôi</h4>
 <p class="from"><b>Từ đâu tới:</b> Bấm menu Đồ Riêng của tôi → gọi <code>me/private-items</code>.</p>
 <details class="ep" id="ep-me-private">
 <summary><span class="m get">GET</span><span class="path">/me/private-items?round=</span><span class="what"><b>API này làm gì:</b> Đồ Riêng của tôi (hiện tại hoặc trong một đợt).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403).</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/view</code> (thiếu thì HTTP 403).</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>round</code></td><td>không</td><td>Mã đợt. Bỏ trống: đồ Riêng hiện tại của tôi</td></tr>
 </tbody></table></div>
@@ -806,7 +806,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <summary><span class="m get">GET</span><span class="path">/me/tasks</span><span class="what"><b>API này làm gì:</b> Màn tổng hợp (tuỳ chọn): đợt tôi đi kiểm được, đồ Riêng của tôi trong đợt mở, số phiếu chờ tôi.</span></summary>
 <div class="body">
 <p><b>Tuỳ chọn.</b> Gom trong một lần gọi: các đợt đang mở (như <code>rounds/search?status=OPEN</code>), đồ Riêng của tôi trong đợt mở, số phiếu chờ tôi xác nhận. Dùng khi app muốn có màn tổng hợp.</p>
-<p><b>Quyền:</b> đăng nhập. <code>checkRounds</code> chỉ có dữ liệu khi có quyền <code>asset-stocktake-check/read</code>.</p>
+<p><b>Quyền:</b> đăng nhập. <code>checkRounds</code> chỉ có dữ liệu khi có quyền <code>asset-stocktake-check/view</code>.</p>
 <p><b>Tham số:</b> không có.</p>
 <p><b>Trả về:</b> <code>checkRounds[]</code> (các đợt đang mở: <code>code</code>, <code>name</code>, <code>companyCode</code>, <code>zonesTotal</code>, <code>zonesClosed</code>, <code>staffTotal</code>, <code>staffSubmitted</code>) · <code>myPrivate[]</code> (đợt đang mở có đồ Riêng của tôi: <code>roundCode</code>, <code>privateItemCount</code>, <code>status</code>, <code>ticketCode</code>) · <code>pendingTicketCount</code> (số phiếu chờ tôi xác nhận).</p>
 <pre><code>GET /me/tasks
