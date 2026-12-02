@@ -660,13 +660,14 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 </div></details>
 
 <h3 id="menu-phieu" class="menu-h">Menu Phiếu cần xác nhận</h3>
+<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/read</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>; app ẩn menu khi thiếu mã. Thiếu quyền thì cả ba API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
 
 <h4 id="man-phieu" class="screen-h">Phiếu cần xác nhận</h4>
 <p class="from"><b>Từ đâu tới:</b> Bấm menu Phiếu cần xác nhận → gọi <code>me/assigned-tickets</code>; bấm một phiếu → <code>tickets/{ticketCode}</code>; bấm Xác nhận → <code>tickets/{ticketCode}/confirm</code>.</p>
 <details class="ep" id="ep-me-tickets">
 <summary><span class="m get">GET</span><span class="path">/me/assigned-tickets?status=&amp;type=</span><span class="what"><b>API này làm gì:</b> Phiếu giao cho tôi xác nhận (chờ / đã xác nhận).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> đăng nhập.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403).</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Giá trị</th><th>Sai thì</th></tr></thead><tbody>
 <tr><td><code>status</code></td><td>không</td><td><code>PENDING</code> (mặc định) · <code>CONFIRMED</code> · <code>ALL</code></td><td><code>code 20</code></td></tr>
 <tr><td><code>type</code></td><td>không</td><td><code>ZONE</code> (phiếu vùng) · <code>STAFF</code> (phiếu cá nhân)</td><td><code>code 20</code></td></tr>
@@ -684,7 +685,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-ticket">
 <summary><span class="m get">GET</span><span class="path">/tickets/{ticketCode}</span><span class="what"><b>API này làm gì:</b> Chi tiết một phiếu xác nhận và các tài sản trong phiếu.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> đăng nhập; là người xác nhận phiếu, hoặc có quyền xem kiểm kê.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/read</code>, hoặc một trong <code>asset-stocktake/read</code> / <code>asset-stocktake-report/read</code> / <code>asset-stocktake-asset-report/read</code>; thiếu cả bốn thì HTTP 403. Qua được rồi: là người xác nhận phiếu, hoặc có một trong ba quyền xem đợt / báo cáo.</p>
 <p><b>Trả về:</b> thông tin phiếu (như dòng ở trên, thêm <code>confirmerStaffCode</code>, <code>confirmerStaffName</code>) và <code>items[]</code>: <code>itemCode</code>, <code>description</code>, <code>result</code> (phiếu cá nhân), <code>condition</code>, <code>needsRelabel</code>, <code>note</code>, <code>warnings</code> (phiếu vùng), <code>photos</code>.</p>
 <p class="note"><b>Trường mới</b> <span class="m post">MỚI</span>: mỗi tài sản có thêm <code>isNoCode</code> (true = tài sản không mã, mã <code>TSHN_TSKM…</code>, không có trong sổ — hiện nhãn "Không mã") và <code>oldItemCode</code> (mã cũ, có thể null). App cũ bỏ qua hai trường này vẫn chạy.</p>
 <pre><code>GET /tickets/KKN0000999
@@ -702,7 +703,7 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 <details class="ep" id="ep-confirm">
 <summary><span class="m post">POST</span><span class="path">/tickets/{ticketCode}/confirm</span><span class="what"><b>API này làm gì:</b> Người được giao xác nhận phiếu.</span></summary>
 <div class="body">
-<p><b>Quyền:</b> đăng nhập; chỉ người xác nhận của phiếu. <b>Body:</b> <code>{}</code>.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403); chỉ người xác nhận của phiếu. <b>Body:</b> <code>{}</code>.</p>
 <pre><code>POST /tickets/KKN0000999/confirm
 {}
 
@@ -713,13 +714,14 @@ POST /rounds/DKK0000999/staffs/000998/items/create
 </div></details>
 
 <h3 id="menu-do-rieng" class="menu-h">Menu Đồ Riêng của tôi</h3>
+<p class="meta">Chỉ hiện với người có quyền <code>asset-stocktake-my/read</code> (Kiểm kê của tôi) — mã có trong <code>POST /api/v1/asset-management/me/access</code>; app ẩn menu khi thiếu mã. Thiếu quyền thì API dưới trả HTTP 403. Chủ dự án chốt 01/12; có hiệu lực khi bản BE mới lên.</p>
 
 <h4 id="man-do-rieng" class="screen-h">Đồ Riêng của tôi</h4>
 <p class="from"><b>Từ đâu tới:</b> Bấm menu Đồ Riêng của tôi → gọi <code>me/private-items</code>.</p>
 <details class="ep" id="ep-me-private">
 <summary><span class="m get">GET</span><span class="path">/me/private-items?round=</span><span class="what"><b>API này làm gì:</b> Đồ Riêng của tôi (hiện tại hoặc trong một đợt).</span></summary>
 <div class="body">
-<p><b>Quyền:</b> đăng nhập.</p>
+<p><b>Quyền:</b> <code>asset-stocktake-my/read</code> (thiếu thì HTTP 403).</p>
 <div class="tbl"><table><thead><tr><th>Tham số</th><th>BB</th><th>Luật</th></tr></thead><tbody>
 <tr><td><code>round</code></td><td>không</td><td>Mã đợt. Bỏ trống: đồ Riêng hiện tại của tôi</td></tr>
 </tbody></table></div>
